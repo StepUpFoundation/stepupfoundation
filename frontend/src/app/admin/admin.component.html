@@ -1,0 +1,302 @@
+<div class="admin-page">
+  <header class="admin-header">
+    <a class="brand" href="/">
+      <img src="logo.jpg" alt="" width="42" height="42">
+      <span><strong>Step Up Foundation</strong><small>Content studio</small></span>
+    </a>
+    @if (authenticated) {
+      <div class="session-actions">
+        <span class="session-user"><i aria-hidden="true"></i> {{ username }}</span>
+        <button type="button" class="secondary" (click)="logout()">Sign out</button>
+      </div>
+    }
+  </header>
+
+  <main>
+    @if (isCheckingSession) {
+      <section class="panel status-panel">
+        <h1>Checking admin session...</h1>
+      </section>
+    } @else if (!authenticated) {
+      <section class="panel login-panel">
+        <p class="eyebrow">Content Management</p>
+        <h1>Admin sign in</h1>
+        <p>Sign in to update the content shown on the public website.</p>
+
+        <form (ngSubmit)="login()" #loginForm="ngForm">
+          <label>
+            Username
+            <input
+              type="text"
+              name="username"
+              [(ngModel)]="username"
+              autocomplete="username"
+              required
+            />
+          </label>
+          <label>
+            Password
+            <input
+              type="password"
+              name="password"
+              [(ngModel)]="password"
+              autocomplete="current-password"
+              required
+            />
+          </label>
+          <button type="submit" [disabled]="loginForm.invalid">Sign in</button>
+        </form>
+      </section>
+    } @else if (content; as editable) {
+      <form class="editor" (ngSubmit)="save()" #editorForm="ngForm">
+        <div class="editor-heading">
+          <div>
+            <p class="eyebrow">Content Management</p>
+            <h1>Edit website content</h1>
+            <p>Changes become visible on the public site immediately after saving.</p>
+          </div>
+          <button type="submit" [disabled]="editorForm.invalid || isSaving">
+            {{ isSaving ? 'Saving...' : 'Save all changes' }}
+          </button>
+        </div>
+
+        <section class="panel profile-panel">
+          <div class="panel-title">
+            <span>01</span>
+            <div><h2>Organization profile</h2><p>Core identity, contact details, and impact numbers.</p></div>
+          </div>
+          <div class="form-grid">
+            <label>
+              Name
+              <input name="profileName" [(ngModel)]="editable.profile.name" required maxlength="120" />
+            </label>
+            <label>
+              Tagline
+              <input name="tagline" [(ngModel)]="editable.profile.tagline" required maxlength="200" />
+            </label>
+            <label class="wide">
+              Mission
+              <textarea name="mission" [(ngModel)]="editable.profile.mission" required maxlength="2000"></textarea>
+            </label>
+            <label>
+              Location
+              <input name="location" [(ngModel)]="editable.profile.location" required maxlength="200" />
+            </label>
+            <label>
+              Phone
+              <input name="phone" [(ngModel)]="editable.profile.phone" required maxlength="40" />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" [(ngModel)]="editable.profile.email" required maxlength="200" />
+            </label>
+            <label>
+              Website
+              <input type="url" name="website" [(ngModel)]="editable.profile.website" required maxlength="500" />
+            </label>
+            <label>
+              Facebook URL
+              <input
+                type="url"
+                name="facebook"
+                [(ngModel)]="editable.profile.socialLinks.facebook"
+                required
+              />
+            </label>
+            <label>
+              Instagram URL
+              <input
+                type="url"
+                name="instagram"
+                [(ngModel)]="editable.profile.socialLinks.instagram"
+                required
+              />
+            </label>
+            <label>
+              Schools reached
+              <input
+                name="schoolsReached"
+                [(ngModel)]="editable.profile.stats.schoolsReached"
+                required
+              />
+            </label>
+            <label>
+              Adolescent participants
+              <input
+                name="adolescentParticipants"
+                [(ngModel)]="editable.profile.stats.adolescentParticipants"
+                required
+              />
+            </label>
+            <label>
+              Community workshops
+              <input
+                name="communityWorkshops"
+                [(ngModel)]="editable.profile.stats.communityWorkshops"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="list-heading">
+            <h3>Focus areas</h3>
+            <button type="button" class="secondary" (click)="addFocusArea()">Add focus area</button>
+          </div>
+          @for (focusArea of editable.profile.focusAreas; track $index; let index = $index) {
+            <div class="inline-row">
+              <input
+                data-entry-field="focusArea"
+                [name]="'focusArea-' + index"
+                [(ngModel)]="editable.profile.focusAreas[index]"
+                required
+                maxlength="300"
+                aria-label="Focus area"
+              />
+              <button type="button" class="danger" (click)="removeFocusArea(index)">Remove</button>
+            </div>
+          }
+        </section>
+
+        <section class="panel">
+          <div class="list-heading">
+            <div class="panel-title"><span>02</span><div><h2>Programs</h2><p>Services and initiatives shown on the homepage.</p></div></div>
+            <button type="button" class="secondary" (click)="addProgram()">Add program</button>
+          </div>
+          @for (program of editable.programs; track program.id; let index = $index) {
+            <article class="item-card">
+              <div class="item-card-heading">
+                <h3>Program {{ index + 1 }}</h3>
+                <button type="button" class="danger" (click)="removeProgram(index)">Remove</button>
+              </div>
+              <div class="form-grid">
+                <label>
+                  ID (lowercase slug)
+                  <input [name]="'programId-' + index" [(ngModel)]="program.id" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" />
+                </label>
+                <label>
+                  Title
+                  <input data-entry-field="programTitle" [name]="'programTitle-' + index" [(ngModel)]="program.title" required maxlength="200" />
+                </label>
+                <label class="wide">
+                  Audience
+                  <input [name]="'programAudience-' + index" [(ngModel)]="program.audience" required maxlength="300" />
+                </label>
+                <label class="wide">
+                  Summary
+                  <textarea [name]="'programSummary-' + index" [(ngModel)]="program.summary" required maxlength="2000"></textarea>
+                </label>
+                <label class="wide">
+                  Outcome
+                  <textarea [name]="'programOutcome-' + index" [(ngModel)]="program.outcome" required maxlength="2000"></textarea>
+                </label>
+              </div>
+            </article>
+          }
+        </section>
+
+        <section class="panel">
+          <div class="list-heading">
+            <div class="panel-title"><span>03</span><div><h2>Highlights</h2><p>Recent milestones and ongoing activities.</p></div></div>
+            <button type="button" class="secondary" (click)="addHighlight()">Add highlight</button>
+          </div>
+          @for (highlight of editable.highlights; track $index; let index = $index) {
+            <article class="item-card">
+              <div class="item-card-heading">
+                <h3>Highlight {{ index + 1 }}</h3>
+                <button type="button" class="danger" (click)="removeHighlight(index)">Remove</button>
+              </div>
+              <div class="form-grid">
+                <label>
+                  Date label
+                  <input data-entry-field="highlightDate" [name]="'highlightDate-' + index" [(ngModel)]="highlight.date" required maxlength="100" />
+                </label>
+                <label>
+                  Title
+                  <input [name]="'highlightTitle-' + index" [(ngModel)]="highlight.title" required maxlength="200" />
+                </label>
+                <label class="wide">
+                  Summary
+                  <textarea [name]="'highlightSummary-' + index" [(ngModel)]="highlight.summary" required maxlength="2000"></textarea>
+                </label>
+              </div>
+            </article>
+          }
+        </section>
+
+        <section class="panel">
+          <div class="list-heading">
+            <div class="panel-title"><span>04</span><div><h2>Social content</h2><p>Posts, images, and videos from your channels.</p></div></div>
+            <button type="button" class="secondary" (click)="addSocialItem()">Add social item</button>
+          </div>
+          @for (item of editable.socialContent; track item.id; let index = $index) {
+            <article class="item-card">
+              <div class="item-card-heading">
+                <h3>Social item {{ index + 1 }}</h3>
+                <button type="button" class="danger" (click)="removeSocialItem(index)">Remove</button>
+              </div>
+              <div class="form-grid">
+                <label>
+                  ID
+                  <input [name]="'socialId-' + index" [(ngModel)]="item.id" required pattern="[A-Za-z0-9_-]+" maxlength="120" />
+                </label>
+                <label>
+                  Platform
+                  <select [name]="'socialPlatform-' + index" [(ngModel)]="item.platform">
+                    <option value="facebook">Facebook</option>
+                    <option value="instagram">Instagram</option>
+                  </select>
+                </label>
+                <label>
+                  Content type
+                  <select [name]="'socialType-' + index" [(ngModel)]="item.contentType">
+                    <option value="text">Text</option>
+                    <option value="image">Image</option>
+                    <option value="video">Video</option>
+                  </select>
+                </label>
+                <label>
+                  Published date label
+                  <input [name]="'publishedAt-' + index" [(ngModel)]="item.publishedAt" required maxlength="100" />
+                </label>
+                <label class="wide">
+                  Title
+                  <input data-entry-field="socialTitle" [name]="'socialTitle-' + index" [(ngModel)]="item.title" required maxlength="200" />
+                </label>
+                <label class="wide">
+                  Text
+                  <textarea [name]="'socialText-' + index" [(ngModel)]="item.text" required maxlength="3000"></textarea>
+                </label>
+                <label class="wide">
+                  Post URL
+                  <input type="url" [name]="'postUrl-' + index" [(ngModel)]="item.postUrl" required maxlength="1000" />
+                </label>
+                <label class="wide">
+                  Embed URL (optional)
+                  <input type="url" [name]="'embedUrl-' + index" [(ngModel)]="item.embedUrl" maxlength="1000" />
+                </label>
+                <label class="wide">
+                  Media URL (optional)
+                  <input type="url" [name]="'mediaUrl-' + index" [(ngModel)]="item.mediaUrl" maxlength="1000" />
+                </label>
+              </div>
+            </article>
+          }
+        </section>
+
+        <div class="save-bar">
+          <a href="/" target="_blank" rel="noopener noreferrer">Preview public site</a>
+          <button type="submit" [disabled]="editorForm.invalid || isSaving">
+            {{ isSaving ? 'Saving...' : 'Save all changes' }}
+          </button>
+        </div>
+      </form>
+    }
+
+    @if (message) {
+      <p class="toast success" role="status">{{ message }}</p>
+    }
+    @if (errorMessage) {
+      <p class="toast error" role="alert">{{ errorMessage }}</p>
+    }
+  </main>
+</div>

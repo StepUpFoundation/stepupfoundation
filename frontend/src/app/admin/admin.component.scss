@@ -1,0 +1,389 @@
+:host {
+  --ink: #173a32;
+  --muted: #667670;
+  --green: #197365;
+  --green-dark: #0d4f45;
+  --coral: #e4744f;
+  --line: #dfe4dc;
+  --paper: #fffefa;
+  color: var(--ink);
+  display: block;
+  min-height: 100vh;
+}
+
+.admin-page {
+  background:
+    radial-gradient(circle at 90% 5%, rgba(96, 182, 165, 0.14), transparent 28rem),
+    #f5f4ef;
+  min-height: 100vh;
+}
+
+.admin-header {
+  align-items: center;
+  backdrop-filter: blur(16px);
+  background: rgba(255, 254, 250, 0.88);
+  border-bottom: 1px solid rgba(23, 58, 50, 0.09);
+  display: flex;
+  justify-content: space-between;
+  min-height: 4.8rem;
+  padding: 0.7rem clamp(1rem, 4vw, 3rem);
+  position: sticky;
+  top: 0;
+  z-index: 8;
+}
+
+.brand {
+  align-items: center;
+  color: inherit;
+  display: flex;
+  gap: 0.7rem;
+  text-decoration: none;
+}
+
+.brand img {
+  border-radius: 50%;
+  box-shadow: 0 5px 16px rgba(23, 58, 50, 0.13);
+}
+
+.brand span {
+  display: grid;
+}
+
+.brand strong {
+  font-family: Georgia, serif;
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.session-actions {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+}
+
+.session-user {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  font-size: 0.82rem;
+  gap: 0.45rem;
+}
+
+.session-user i {
+  background: #43a077;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(67, 160, 119, 0.13);
+  height: 0.45rem;
+  width: 0.45rem;
+}
+
+main {
+  margin: 0 auto;
+  max-width: 1140px;
+  padding: 2.5rem clamp(1rem, 4vw, 3rem) 7rem;
+}
+
+.panel,
+.editor-heading,
+.save-bar {
+  background: rgba(255, 254, 250, 0.95);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: 0 14px 42px rgba(27, 65, 55, 0.055);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  min-width: 0;
+}
+
+.login-panel,
+.status-panel {
+  margin: 8vh auto;
+  max-width: 480px;
+}
+
+.login-panel h1 {
+  font-size: 2.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.login-panel > p:not(.eyebrow),
+.editor-heading p,
+.panel-title p {
+  color: var(--muted);
+}
+
+.login-panel form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.7rem;
+}
+
+.editor {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.editor-heading,
+.save-bar,
+.list-heading,
+.item-card-heading {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.editor-heading {
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.08), transparent),
+    var(--green-dark);
+  color: #fff;
+}
+
+.editor-heading .eyebrow,
+.editor-heading p {
+  color: #add8ce;
+}
+
+.editor-heading h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.panel-title {
+  align-items: flex-start;
+  display: flex;
+  gap: 0.8rem;
+}
+
+.panel-title > span {
+  align-items: center;
+  background: #e7f2ef;
+  border-radius: 0.65rem;
+  color: var(--green);
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 0.7rem;
+  font-weight: 850;
+  height: 2rem;
+  justify-content: center;
+  width: 2rem;
+}
+
+.panel-title h2 {
+  font-size: 1.45rem;
+  margin: 0;
+}
+
+.panel-title p {
+  font-size: 0.82rem;
+  margin: 0.25rem 0 0;
+}
+
+.profile-panel > .panel-title {
+  margin-bottom: 1.4rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+label {
+  color: #536861;
+  display: grid;
+  font-size: 0.78rem;
+  font-weight: 750;
+  gap: 0.4rem;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+input,
+textarea,
+select {
+  background: #fbfcf9;
+  border: 1px solid #d7ddd7;
+  border-radius: 0.72rem;
+  color: var(--ink);
+  font-weight: 450;
+  padding: 0.78rem 0.85rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+  width: 100%;
+}
+
+textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px rgba(25, 115, 101, 0.09);
+  outline: 0;
+}
+
+input:invalid.ng-touched,
+textarea:invalid.ng-touched {
+  border-color: #b94a3f;
+}
+
+button {
+  background: var(--green);
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 800;
+  padding: 0.68rem 1rem;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+button.secondary {
+  background: transparent;
+  border-color: rgba(25, 115, 101, 0.4);
+  color: var(--green);
+}
+
+button.danger {
+  background: transparent;
+  border-color: rgba(185, 74, 63, 0.35);
+  color: #a74238;
+}
+
+.inline-row {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr auto;
+  margin-top: 0.75rem;
+}
+
+.list-heading {
+  margin-bottom: 0.25rem;
+}
+
+.item-card {
+  background: #f8f8f4;
+  border: 1px solid #e4e6df;
+  border-radius: 1rem;
+  margin-top: 1rem;
+  padding: 1.25rem;
+}
+
+.item-card-heading {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+}
+
+.item-card-heading h3 {
+  font-size: 1.08rem;
+  margin: 0;
+}
+
+.save-bar {
+  bottom: 1rem;
+  box-shadow: 0 20px 60px rgba(27, 65, 55, 0.18);
+  position: sticky;
+  z-index: 5;
+}
+
+.save-bar a {
+  color: var(--green);
+  font-size: 0.88rem;
+  font-weight: 750;
+}
+
+.toast {
+  border-radius: 0.8rem;
+  bottom: 1rem;
+  box-shadow: 0 14px 35px rgba(23, 50, 56, 0.2);
+  color: #fff;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  position: fixed;
+  right: 1rem;
+  z-index: 10;
+}
+
+.toast.success {
+  background: #176b44;
+}
+
+.toast.error {
+  background: #a72d25;
+}
+
+@media (max-width: 720px) {
+  .admin-header,
+  .session-actions,
+  .editor-heading,
+  .save-bar,
+  .list-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-header {
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .session-user {
+    display: none;
+  }
+
+  main {
+    padding-top: 1.25rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+
+  .item-card {
+    padding: 1rem;
+  }
+
+  .save-bar {
+    bottom: 0.5rem;
+  }
+}

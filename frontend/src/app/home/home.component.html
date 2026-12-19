@@ -1,0 +1,296 @@
+<div class="page">
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#hero" aria-label="Step Up Foundation home">
+        <img class="brand-logo" src="logo.jpg" alt="" width="48" height="48">
+        <span class="brand-copy">
+          <strong>Step Up Foundation</strong>
+          <small>Healthier youth, stronger communities</small>
+        </span>
+      </a>
+
+      <nav class="top-nav" aria-label="Primary">
+        @for (link of quickLinks; track link.href) {
+          <a [href]="link.href">{{ link.label }}</a>
+        }
+        <a class="admin-link" href="/admin">Admin</a>
+      </nav>
+
+      <button class="volunteer-btn" type="button" (click)="scrollToContact()">Get involved</button>
+    </div>
+  </header>
+
+  <main>
+    @if (profile; as ngo) {
+      <section id="hero" class="section hero">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span></span>{{ ngo.location }}</p>
+          <h1>{{ ngo.name }}</h1>
+          <p class="tagline">{{ ngo.tagline }}</p>
+          <p class="mission">{{ ngo.mission }}</p>
+          <div class="hero-meta" aria-label="Foundation focus">
+            <span>Adolescent wellbeing</span>
+            <span>Life skills</span>
+            <span>Community action</span>
+          </div>
+
+          @if (loadError) {
+            <p class="alert warning" role="alert" aria-live="assertive">{{ loadError }}</p>
+          }
+          @if (isLoading) {
+            <p class="alert" role="status" aria-live="polite">Loading live profile...</p>
+          }
+        </div>
+
+        <aside class="impact-panel" aria-label="Impact snapshot">
+          <div class="impact-heading">
+            <p>Our reach</p>
+            <h2>Impact in action</h2>
+          </div>
+          <dl>
+            <div>
+              <dt>Schools Reached</dt>
+              <dd>{{ ngo.stats.schoolsReached }}</dd>
+            </div>
+            <div>
+              <dt>Adolescent Participants</dt>
+              <dd>{{ ngo.stats.adolescentParticipants }}</dd>
+            </div>
+            <div>
+              <dt>Community Workshops</dt>
+              <dd>{{ ngo.stats.communityWorkshops }}</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <section id="programs" class="section">
+        <div class="section-head">
+          <p class="eyebrow"><span>01</span> What we run</p>
+          <h2>Programs in Action</h2>
+          <p>
+            Our interventions are designed for real-world impact across schools and communities in
+            and around Pune.
+          </p>
+        </div>
+
+        <div class="program-grid">
+          @for (program of programs; track program.id) {
+            <article class="program-card">
+              <p class="audience">{{ program.audience }}</p>
+              <h3>{{ program.title }}</h3>
+              <p>{{ program.summary }}</p>
+              <p class="outcome">{{ program.outcome }}</p>
+            </article>
+          }
+        </div>
+      </section>
+
+      <section id="highlights" class="section">
+        <div class="section-head">
+          <p class="eyebrow"><span>02</span> Recent activity</p>
+          <h2>Highlights</h2>
+        </div>
+
+        <ol class="timeline">
+          @for (highlight of highlights; track highlight.title) {
+            <li>
+              <p class="timeline-date">{{ highlight.date }}</p>
+              <h3>{{ highlight.title }}</h3>
+              <p>{{ highlight.summary }}</p>
+            </li>
+          }
+        </ol>
+      </section>
+
+      <section id="social" class="section">
+        <div class="section-head">
+          <p class="eyebrow"><span>03</span> From Facebook & Instagram</p>
+          <h2>Social Media Content</h2>
+          <p>
+            Text updates, image posts, and video links sourced from Step Up Foundation's Facebook
+            and Instagram presence.
+          </p>
+        </div>
+
+        <div class="social-feed-grid">
+          @for (item of visibleSocialContent; track item.id) {
+            <article class="social-feed-card">
+              <div class="social-feed-head">
+                <span class="platform-chip">{{ platformLabel(item.platform) }}</span>
+                <span class="content-chip">{{ item.contentType }}</span>
+              </div>
+
+              <h3>{{ item.title }}</h3>
+              <p class="social-feed-text">{{ item.text }}</p>
+
+              @if (item.embedUrl) {
+                <div class="embed-frame-wrap">
+                  <iframe
+                    [src]="toSafeResourceUrl(item.embedUrl)"
+                    loading="lazy"
+                    title="{{ platformLabel(item.platform) }} embedded content"
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                  ></iframe>
+                </div>
+              } @else if (item.mediaUrl) {
+                <a class="media-preview" [href]="item.postUrl" target="_blank" rel="noopener noreferrer">
+                  <img [src]="item.mediaUrl" alt="{{ item.title }}" loading="lazy" />
+                </a>
+              }
+
+              <div class="social-feed-footer">
+                <span>{{ item.publishedAt }}</span>
+                <a [href]="item.postUrl" target="_blank" rel="noopener noreferrer">
+                  {{ item.contentType === 'video' ? 'Watch' : 'View' }} on
+                  {{ platformLabel(item.platform) }}
+                </a>
+              </div>
+            </article>
+          }
+        </div>
+
+        <div class="social-feed-actions">
+          <p>Showing {{ visibleSocialContent.length }} of {{ socialContent.length }} items</p>
+          @if (hasMoreSocialContent) {
+            <button type="button" (click)="loadMoreSocialContent()">Load more</button>
+          }
+        </div>
+      </section>
+
+      <section id="about" class="section about-grid">
+        <article class="focus-card">
+          <p class="eyebrow"><span>04</span> Core focus</p>
+          <h2>How Step Up Creates Change</h2>
+          <div class="chip-list">
+            @for (focusArea of ngo.focusAreas; track focusArea) {
+              <span>{{ focusArea }}</span>
+            }
+          </div>
+        </article>
+
+        <article class="social-card">
+          <p class="eyebrow">Connect</p>
+          <h2>Follow and Reach Out</h2>
+          <ul>
+            <li>
+              <span>Email</span>
+              <a [href]="'mailto:' + ngo.email">{{ ngo.email }}</a>
+            </li>
+            <li>
+              <span>Phone</span>
+              <a [href]="'tel:' + ngo.phone">{{ ngo.phone }}</a>
+            </li>
+            <li>
+              <span>Facebook</span>
+              <a [href]="ngo.socialLinks.facebook" target="_blank" rel="noopener noreferrer">stepupfoundation2010</a>
+            </li>
+            <li>
+              <span>Instagram</span>
+              <a [href]="ngo.socialLinks.instagram" target="_blank" rel="noopener noreferrer">step.up_foundation</a>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="contact" class="section contact-grid">
+        <article class="contact-copy">
+          <p class="eyebrow"><span>05</span> Join us</p>
+          <h2>Partner, Volunteer, or Sponsor</h2>
+          <p>
+            If you are a school, donor, volunteer, or community partner, send us a quick note and
+            the team will get back to you.
+          </p>
+          <div class="contact-note">
+            <strong>Make a meaningful difference.</strong>
+            <span>Schools, volunteers, donors, and community partners are welcome.</span>
+          </div>
+        </article>
+
+        <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="submitContactForm()" novalidate>
+          <label>
+            Full Name
+            <input type="text" formControlName="name" placeholder="Your name" autocomplete="name" />
+            @if (fieldInvalid('name')) {
+              <small class="error-text">Please enter your full name.</small>
+            }
+          </label>
+
+          <label>
+            Email
+            <input
+              type="email"
+              formControlName="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              inputmode="email"
+            />
+            @if (fieldInvalid('email')) {
+              <small class="error-text">Please enter a valid email address.</small>
+            }
+          </label>
+
+          <label>
+            Phone (optional)
+            <input
+              type="text"
+              formControlName="phone"
+              placeholder="+91"
+              autocomplete="tel"
+              inputmode="tel"
+            />
+            @if (fieldInvalid('phone')) {
+              <small class="error-text">Use 7 to 15 digits with optional +, -, (), spaces.</small>
+            }
+          </label>
+
+          <label>
+            Message
+            <textarea
+              formControlName="message"
+              rows="4"
+              placeholder="Tell us how you would like to support Step Up Foundation"
+            ></textarea>
+            @if (fieldInvalid('message')) {
+              <small class="error-text">Please add a short message.</small>
+            }
+          </label>
+
+          <button type="submit" [disabled]="submitState === 'sending'">
+            {{ submitState === 'sending' ? 'Sending...' : 'Send Message' }}
+          </button>
+
+          @if (submitMessage) {
+            <p
+              class="submit-message"
+              [class.error]="submitState === 'error'"
+              [attr.role]="submitState === 'error' ? 'alert' : 'status'"
+              [attr.aria-live]="submitState === 'error' ? 'assertive' : 'polite'"
+              aria-atomic="true"
+            >
+              {{ submitMessage }}
+            </p>
+          }
+        </form>
+      </section>
+    } @else {
+      <section class="section loading-state">
+        <h1>Loading Step Up Foundation...</h1>
+      </section>
+    }
+  </main>
+
+  <footer>
+    <div class="footer-brand">
+      <img src="logo.jpg" alt="" width="40" height="40">
+      <p><strong>Step Up Foundation</strong><span>Pune, Maharashtra · {{ currentYear }}</span></p>
+    </div>
+    <div class="footer-links">
+      <a href="#hero">Back to top</a>
+    </div>
+  </footer>
+</div>
