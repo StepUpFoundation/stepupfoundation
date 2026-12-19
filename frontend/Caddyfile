@@ -1,0 +1,29 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:{$PORT:80} {
+	respond /health 200
+
+	# Same-origin API: the browser calls /api, Caddy forwards it to the backend
+	# service over Railway's private network. Override with BACKEND_UPSTREAM.
+	handle /api/* {
+		reverse_proxy {$BACKEND_UPSTREAM:stepupfoundation.railway.internal:8080}
+	}
+
+	handle {
+		root * /app/dist/frontend/browser
+		encode gzip zstd
+		try_files {path} {path}.html {path}/index.html /index.html
+		file_server {
+			hide .git
+			hide .env*
+		}
+	}
+}
